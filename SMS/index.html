@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        🎓 EduPortal
+    </div>
+
+    <nav>
+        <a href="#" class="menu-link active" data-page="dashboard">
+            🏠 Dashboard
+        </a>
+
+        <a href="#" class="menu-link" data-page="profile">
+            👤 Student Profile
+        </a>
+
+        <a href="#" class="menu-link" data-page="marks">
+            📝 Marks
+        </a>
+
+        <a href="#" class="menu-link" data-page="attendance">
+            📅 Attendance
+        </a>
+
+        <a href="#" class="menu-link" data-page="timetable">
+            🕒 Timetable
+        </a>
+
+        <a href="#" class="menu-link" data-page="syllabus">
+            📖 Syllabus
+        </a>
+
+        <a href="#" class="menu-link" data-page="faculty">
+            👨‍🏫 Faculty
+        </a>
+
+        <a href="#" class="menu-link" data-page="library">
+            📚 Library
+        </a>
+    </nav>
+
+    <button class="logout-btn" id="logoutBtn">
+        🚪 Logout
+    </button>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <button class="menu-toggle" id="menuToggle">
+            ☰
+        </button>
+
+        <h1 id="pageTitle">
+            Dashboard
+        </h1>
+
+        <div class="user-chip">
+
+            <div class="avatar" id="avatarSmall">
+                EJ
+            </div>
+
+            <span id="topName">
+                Etamsetti Jahni
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <main class="content">
+
+
+        <!-- ================================================= -->
+        <!-- DASHBOARD -->
+        <!-- ================================================= -->
+
+        <section class="page active" id="dashboardPage">
+
+            <div class="welcome">
+
+                <div>
+
+                    <h2>
+                        Welcome back, <span id="welcomeName"></span>! 👋
+                    </h2>
+
+                    <p>
+                        Here is a quick look at your college activity today.
+                    </p>
+
+                </div>
+
+                <div class="student-info">
+
+                    <p>
+                        <strong>Course:</strong>
+                        <span id="course"></span>
+                    </p>
+
+                    <p>
+                        <strong>Year:</strong>
+                        <span id="year"></span>
+                    </p>
+
+                    <p>
+                        <strong>Roll No:</strong>
+                        <span id="rollNo"></span>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD CARDS -->
+
+            <div class="grid-two">
+
+                <!-- ATTENDANCE -->
+
+                <div class="card">
+
+                    <h3>
+                        Attendance Summary
+                    </h3>
+
+                    <div class="attendance-box">
+
+                        <div class="circle">
+
+                            <span id="attendancePercent">
+                                0%
+                            </span>
+
+                        </div>
+
+                        <div>
+
+                            <p>
+                                Classes Attended:
+                                <strong id="attended"></strong>
+                            </p>
+
+                            <p>
+                                Total Classes:
+                                <strong id="totalClasses"></strong>
+                            </p>
+
+                            <p id="attendanceStatus"
+                               class="status">
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT MARKS -->
+
+                <div class="card">
+
+                    <h3>
+                        Recent Marks
+                    </h3>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Marks</th>
+                                    <th>Grade</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="dashboardMarks">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <h3 class="section-title">
+                Quick Actions
+            </h3>
+
+            <div class="quick-grid">
+
+                <div class="quick-card go-page"
+                     data-page="profile">
+
+                    <span>👤</span>
+                    <p>View Profile</p>
+
+                </div>
+
+                <div class="quick-card go-page"
+                     data-page="timetable">
+
+                    <span>🕒</span>
+                    <p>Today's Timetable</p>
+
+                </div>
+
+                <div class="quick-card go-page"
+                     data-page="syllabus">
+
+                    <span>📖</span>
+                    <p>View Syllabus</p>
+
+                </div>
+
+                <div class="quick-card go-page"
+                     data-page="library">
+
+                    <span>📚</span>
+                    <p>Library Books</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- STUDENT PROFILE -->
+        <!-- ================================================= -->
+
+        <section class="page" id="profilePage">
+
+            <div class="profile-header">
+
+                <div class="profile-avatar">
+                    EJ
+                </div>
+
+                <div>
+
+                    <h2>
+                        Etamsetti Jahni
+                    </h2>
+
+                    <p>
+                        B.Tech CSE (Data Science)
+                    </p>
+
+                    <div class="tags">
+
+                        <span>
+                            2nd Year
+                        </span>
+
+                        <span>
+                            Roll No: 22515000048
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="grid-two">
+
+                <div class="card">
+
+                    <h3>
+                        👤 Personal Information
+                    </h3>
+
+                    <ul class="info-list">
+
+                        <li>
+                            <span>Name</span>
+                            <strong>Etamsetti Jahni</strong>
+                        </li>
+
+                        <li>
+                            <span>Roll Number</span>
+                            <strong>22515000048</strong>
+                        </li>
+
+                        <li>
+                            <span>Course</span>
+                            <strong>B.Tech CSE (Data Science)</strong>
+                        </li>
+
+                        <li>
+                            <span>Year</span>
+                            <strong>2nd Year</strong>
+                        </li>
+
+                        <li>
+                            <span>University</span>
+                            <strong>GLA University</strong>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>
+                        🎓 Academic Information
+                    </h3>
+
+                    <ul class="info-list">
+
+                        <li>
+                            <span>Current CGPA</span>
+                            <strong>8.4</strong>
+                        </li>
+
+                        <li>
+                            <span>Department</span>
+                            <strong>Computer Science</strong>
+                        </li>
+
+                        <li>
+                            <span>Specialization</span>
+                            <strong>Data Science</strong>
+                        </li>
+
+                        <li>
+                            <span>Academic Status</span>
+                            <strong class="green">
+                                Active
+                            </strong>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- MARKS -->
+        <!-- ================================================= -->
+
+        <section class="page" id="marksPage">
+
+            <div class="page-heading">
+
+                <h2>
+                    Marks
+                </h2>
+
+                <p>
+                    Subject-wise academic performance.
+                </p>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span>📚</span>
+
+                    <h3 id="totalSubjects">
+                        0
+                    </h3>
+
+                    <p>
+                        Total Subjects
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>📊</span>
+
+                    <h3 id="averageMarks">
+                        0
+                    </h3>
+
+                    <p>
+                        Average Marks
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>🏆</span>
+
+                    <h3 id="highestMarks">
+                        0
+                    </h3>
+
+                    <p>
+                        Highest Marks
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>⭐</span>
+
+                    <h3 id="performance">
+                        Good
+                    </h3>
+
+                    <p>
+                        Performance
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    Subject Performance
+                </h3>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Subject</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                                <th>Performance</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="marksTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- ATTENDANCE -->
+        <!-- ================================================= -->
+
+        <section class="page" id="attendancePage">
+
+            <div class="page-heading">
+
+                <h2>
+                    Attendance
+                </h2>
+
+                <p>
+                    Your attendance details for this semester.
+                </p>
+
+            </div>
+
+
+            <div class="attendance-large card">
+
+                <div class="big-circle">
+
+                    <span id="bigAttendance">
+                        84%
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <h2>
+                        Good Attendance 👍
+                    </h2>
+
+                    <p>
+                        You have attended
+                        <strong>168</strong>
+                        out of
+                        <strong>200</strong>
+                        classes.
+                    </p>
+
+                    <p class="green">
+                        Your attendance is above the required 75%.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span>✅</span>
+
+                    <h3>
+                        168
+                    </h3>
+
+                    <p>
+                        Classes Attended
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>❌</span>
+
+                    <h3>
+                        32
+                    </h3>
+
+                    <p>
+                        Classes Missed
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>📈</span>
+
+                    <h3>
+                        84%
+                    </h3>
+
+                    <p>
+                        Attendance
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- TIMETABLE -->
+        <!-- ================================================= -->
+
+        <section class="page" id="timetablePage">
+
+            <div class="page-heading">
+
+                <h2>
+                    Timetable
+                </h2>
+
+                <p>
+                    Weekly class schedule.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Time</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>9:00 - 10:00</td>
+                            <td>DSA</td>
+                            <td>Python</td>
+                            <td>Maths</td>
+                            <td>DBMS</td>
+                            <td>Web Tech</td>
+                        </tr>
+
+                        <tr>
+                            <td>10:00 - 11:00</td>
+                            <td>DBMS</td>
+                            <td>DSA</td>
+                            <td>Python</td>
+                            <td>Maths</td>
+                            <td>DSA</td>
+                        </tr>
+
+                        <tr>
+                            <td>11:00 - 12:00</td>
+                            <td>Web Tech</td>
+                            <td>Maths</td>
+                            <td>DBMS</td>
+                            <td>Python</td>
+                            <td>Library</td>
+                        </tr>
+
+                        <tr>
+                            <td>12:00 - 1:00</td>
+                            <td colspan="5">
+                                🍴 Lunch Break
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>1:00 - 2:00</td>
+                            <td>Python Lab</td>
+                            <td>Web Lab</td>
+                            <td>DSA Lab</td>
+                            <td>DBMS Lab</td>
+                            <td>Project</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- SYLLABUS -->
+        <!-- ================================================= -->
+
+        <section class="page" id="syllabusPage">
+
+            <div class="page-heading">
+
+                <h2>
+                    Syllabus
+                </h2>
+
+                <p>
+                    Current semester subjects.
+                </p>
+
+            </div>
+
+
+            <div class="subject-grid">
+
+                <div class="subject-card">
+                    <span>💻</span>
+                    <h3>Data Structures</h3>
+                    <p>Arrays, Stack, Queue, Trees and Sorting.</p>
+                </div>
+
+                <div class="subject-card">
+                    <span>🐍</span>
+                    <h3>Python Programming</h3>
+                    <p>Functions, OOP, File Handling and Libraries.</p>
+                </div>
+
+                <div class="subject-card">
+                    <span>🗄️</span>
+                    <h3>Database Systems</h3>
+                    <p>SQL, Tables, Keys, Joins and Normalization.</p>
+                </div>
+
+                <div class="subject-card">
+                    <span>🌐</span>
+                    <h3>Web Technologies</h3>
+                    <p>HTML, CSS, JavaScript and Responsive Design.</p>
+                </div>
+
+                <div class="subject-card">
+                    <span>📐</span>
+                    <h3>Mathematics</h3>
+                    <p>Statistics, Probability and Data Analysis.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- FACULTY -->
+        <!-- ================================================= -->
+
+        <section class="page" id="facultyPage">
+
+            <div class="page-heading">
+
+                <h2>
+                    Faculty
+                </h2>
+
+                <p>
+                    Faculty members and subjects.
+                </p>
+
+            </div>
+
+
+            <div class="faculty-grid">
+
+                <div class="faculty-card">
+
+                    <div class="faculty-avatar">
+                        👨‍🏫
+                    </div>
+
+                    <h3>
+                        Dr. Rajesh Kumar
+                    </h3>
+
+                    <p>
+                        Data Structures
+                    </p>
+
+                    <small>
+                        Professor
+                    </small>
+
+                </div>
+
+
+                <div class="faculty-card">
+
+                    <div class="faculty-avatar">
+                        👩‍🏫
+                    </div>
+
+                    <h3>
+                        Prof. Priya Sharma
+                    </h3>
+
+                    <p>
+                        Database Systems
+                    </p>
+
+                    <small>
+                        Assistant Professor
+                    </small>
+
+                </div>
+
+
+                <div class="faculty-card">
+
+                    <div class="faculty-avatar">
+                        👨‍🏫
+                    </div>
+
+                    <h3>
+                        Prof. Amit Singh
+                    </h3>
+
+                    <p>
+                        Web Technologies
+                    </p>
+
+                    <small>
+                        Assistant Professor
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- LIBRARY -->
+        <!-- ================================================= -->
+
+        <section class="page" id="libraryPage">
+
+            <div class="page-heading">
+
+                <h2>
+                    Library
+                </h2>
+
+                <p>
+                    Books currently available in the library.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Book</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Data Structures Using C</td>
+                            <td>Reema Thareja</td>
+                            <td>
+                                <span class="available">
+                                    Available
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Python Programming</td>
+                            <td>Mark Lutz</td>
+                            <td>
+                                <span class="available">
+                                    Available
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Database Management Systems</td>
+                            <td>Raghu Ramakrishnan</td>
+                            <td>
+                                <span class="issued">
+                                    Issued
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Web Technologies</td>
+                            <td>Jeffrey C. Jackson</td>
+                            <td>
+                                <span class="available">
+                                    Available
+                                </span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
